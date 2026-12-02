@@ -109,7 +109,7 @@ spec:
           matchLabels:
             spread-by: hpe-nfs
         maxSkew: 1
-        topologyKey: kubernetes.io/hostname
+        topologyKey: node
         whenUnsatisfiable: ScheduleAnyway
       volumes:
       - name: hpe-nfs

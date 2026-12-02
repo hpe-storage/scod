@@ -75,7 +75,18 @@ If no prior CRDs or controllers exist, install the snapshot CRDs and common snap
 !!! note
     The following stanzas require `git`, `kubectl` and `yq`.
 
-```text fct_label="HPE CSI Driver v3.3.1"
+```text fct_label="HPE CSI Driver v3.4.0"
+# Kubernetes 1.34-1.37
+git clone https://github.com/kubernetes-csi/external-snapshotter
+cd external-snapshotter
+git checkout tags/v8.7.1 -b hpe-csi-driver-v3.4.0
+kubectl kustomize client/config/crd | kubectl create -f-
+kubectl -n kube-system kustomize deploy/kubernetes/snapshot-controller | \
+  yq '(select(.spec.template.spec.containers.0.image) | .spec.template.spec.containers.0.image) = "registry.k8s.io/sig-storage/snapshot-controller:v8.7.1"' | \
+  kubectl apply -f-
+```
+
+```text fct_label="v3.3.1"
 # Kubernetes 1.34-1.37
 git clone https://github.com/kubernetes-csi/external-snapshotter
 cd external-snapshotter
@@ -119,15 +130,6 @@ kubectl -n kube-system kustomize deploy/kubernetes/snapshot-controller | \
   kubectl apply -f-
 ```
 
-```text fct_label="v3.0.1"
-# Kubernetes 1.30-1.33
-git clone https://github.com/kubernetes-csi/external-snapshotter
-cd external-snapshotter
-git checkout tags/v8.2.0 -b hpe-csi-driver-v3.0.1
-kubectl kustomize client/config/crd | kubectl create -f-
-kubectl -n kube-system kustomize deploy/kubernetes/snapshot-controller | kubectl create -f-
-```
-
 !!! tip
     The [provisioning](#provisioning_concepts) section contains examples on how to create `VolumeSnapshotClass` and `VolumeSnapshot` objects.
 
@@ -161,10 +163,13 @@ parameters:
   description: "Volume created by the HPE CSI Driver for Kubernetes"
 reclaimPolicy: Delete
 allowVolumeExpansion: true
+mountOptions: [] # See note below
 ```
 
-!!! important "Important"
-    Replace "hpe-backend" with a `Secret` relevant to the backend being referenced.<br />
+Replace "hpe-backend" with a `Secret` relevant to the backend being referenced.<br />
+
+!!! note
+    The HPE CSI Driver for Kubernetes will allow the `StorageClass` `.mountOptions` to append additional options that are arbitrarily passed to the mount command issued by the CSI node driver. Different filesystems have different options, see the respective documentation for each filesystem type. Also, see the "fsCreateOptions" among the `StorageClass` options below to allow customization of filesystem creation.
 
 Common HPE CSI Driver `StorageClass` parameters across block-based CSPs.
 
