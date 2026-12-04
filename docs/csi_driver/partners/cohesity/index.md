@@ -48,7 +48,7 @@ kubectl get sc/hpe-standard -okyaml | yq \
 | kubectl create -f-
 ```
 
-Once Cohesity has been installed, the node agent needs to be configured to remap the "backupPVC" to use a separate `StorageClass` during backup.
+Once Cohesity has been installed, the Velero node agent that controls data movement needs to be configured to remap the "backupPVC" to use a separate `StorageClass` during backup.
 
 ```text
 {
@@ -62,7 +62,7 @@ Once Cohesity has been installed, the node agent needs to be configured to remap
 }
 ```
 
-See the official documentation over at [docs.cohesity.com](https://docs.cohesity.com/) for an example node agent configuration where the above stanza should be inserted.
+Learn more about data movement backup PVC configuration in [the Velero documentation](https://velero.io/docs/main/data-movement-backup-pvc-configuration/).
 
 !!! tip "Additional prerequisite"
     The `StorageClass` parameter "useVirtualCopies" was introduced in HPE CSI Driver for Kubernetes 3.4.0.

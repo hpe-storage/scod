@@ -108,11 +108,11 @@ Release highlights:
     <th>Platforms<sup>3</sup></th>
     <td>
       Alletra Storage MP B10000 10.5.55 - 10.6.0<br />
-      Alletra Storage MP X10000 2.0.0.0<br />
-      Alletra OS 9000 9.6.20<br />
-      Alletra OS 5000/6000 6.1.3.300<br />
+      Alletra Storage MP X10000 2.1.0.0<br />
+      Alletra OS 9000 9.6.30<br />
+      Alletra OS 5000/6000 6.1.3.400<br />
       Nimble OS 6.1.3.400<br />
-      Primera OS 4.6.20<br />
+      Primera OS 4.6.30<br />
       3PAR OS 3.3.2 EMU1
     </td>
   </tr>

@@ -198,7 +198,7 @@ Log collector script `hpe-logcollector.sh` can be used to collect the logs from 
 
 ```text
 curl -O https://raw.githubusercontent.com/hpe-storage/csi-driver/master/hpe-logcollector.sh
-chmod 555 hpe-logcollector.sh
+chmod +x hpe-logcollector.sh
 ```
 
 Usage:
@@ -209,14 +209,19 @@ Collect HPE storage diagnostic logs using kubectl.
 
 Usage:
      hpe-logcollector.sh [-h|--help] [--node-name NODE_NAME] \
-                         [-n|--namespace NAMESPACE] [-a|--all]
+                         [-n|--namespace NAMESPACE] [-a|--all] \
+                         [-d|--dest-dir DIR] [--no-local-copy] [--remove-remote]
 Options:
 -h|--help                  Print this usage text
---node-name NODE_NAME      Collect logs only for Kubernetes node
-                           NODE_NAME
+--node-name NODE_NAME      Collect logs only for Kubernetes node NODE_NAME
 -n|--namespace NAMESPACE   Collect logs from HPE CSI deployment in namespace
-                           NAMESPACE (default: kube-system)
+                           NAMESPACE (default: hpe-storage)
 -a|--all                   Collect logs from all nodes (the default)
+-d|--dest-dir DIR          Directory on this machine to save collected logs into
+                           (default: ./hpe-storage-logs-<timestamp>)
+--no-local-copy            Leave node tarballs on the nodes (legacy behavior);
+                           do not copy them back to this machine
+--remove-remote            Delete each node tarball after it is copied back
 ```
 
 ## Tuning
