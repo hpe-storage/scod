@@ -30,8 +30,42 @@ Review Cohesity's "[Plan and Prepare](https://docs.cohesity.com/7_0/Web/UserGuid
 * Kubernetes `ServiceAccount` with `cluster-admin` permissions.
 * Extract Bearer token ID from above `ServiceAccount`
 * Obtain Cohesity Datamover [(download)](https://downloads.cohesity.com/oauth2/login) and push to a local repository or public registry.
+
 !!! note
     Cohesity only supports the backup of user-created application `Namespaces` and does not support the backup of infrastructure `Namespaces` such as `kube-system`, etc.
+
+### Intermediate cloning
+
+When Cohesity is used with a backend that has HPE Alletra Storage MP B10000 pedigree, it's recommended to have a separate `StorageClass` for backup. This `StorageClass` will be configured to use offline Virtual Copy which doesn't perform a full copy of the source volume. A full standalone copy of the source volume or snapshot is only needed when doing a restore with Cohesity.
+
+This example snippet creates a copy of "hpe-standard", removes any default annotation and adds the "useVirtualCopies" parameter. The result is a new `StorageClass` called "my-backup-storageclass".
+
+```text
+kubectl get sc/hpe-standard -okyaml | yq \
+'.metadata.name = "my-backup-storageclass" |
+.metadata.annotations."storageclass.kubernetes.io/is-default-class" = "false" |
+.parameters.useVirtualCopies = "true"' \
+| kubectl create -f-
+```
+
+Once Cohesity has been installed, the Velero node agent that controls data movement needs to be configured to remap the "backupPVC" to use a separate `StorageClass` during backup.
+
+```text
+{
+  "backupPVC": {
+    "hpe-standard": {
+      "storageClass": "my-backup-storageclass",
+      "readOnly": true,
+      "spcNoRelabeling": true
+    }
+  }
+}
+```
+
+Learn more about data movement backup PVC configuration in [the Velero documentation](https://velero.io/docs/main/data-movement-backup-pvc-configuration/).
+
+!!! tip "Additional prerequisite"
+    The `StorageClass` parameter "useVirtualCopies" was introduced in HPE CSI Driver for Kubernetes 3.4.0.
 
 ### Integrate Cohesity into Kubernetes
 
