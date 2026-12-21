@@ -19,6 +19,7 @@ parameters:
   csi.storage.k8s.io/provisioner-secret-namespace: hpe-storage
   description: Volume created by the HPE CSI Driver for Kubernetes
   accessProtocol: "nfs"
+  accessControlList: "192.168.1.20,192.168.1.21,192.168.1.22"
   destroyOnDelete: "true"
   shareSquashingOption: "no_root_squash"
   shareNfsVersion: "4"

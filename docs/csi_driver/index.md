@@ -73,7 +73,7 @@ These are the combinations HPE has tested and can provide official support servi
 
 Release highlights:
 
-* Ability to control how clones are provisioned with HPE Alletra Storage MP B1000 (block only).
+* Ability to control how clones are provisioned with HPE Alletra Storage MP B10000 (block only).
 * New "nfsTopologyKey" parameter and broader compatibility with existing node labels for the NFS Server Provisioner.
 * Several CVEs addressed.
 
@@ -131,7 +131,7 @@ Release highlights:
   <tr>
    <th>Blogs</th>
    <td>
-    <a href="FIXME">FIXME</a>
+    <a href="https://community.hpe.com/t5/around-the-storage-block/introducing-hpe-csi-driver-for-kubernetes-3-4-0/ba-p/7276131">Introducing HPE CSI Driver for Kubernetes 3.4.0</a>
    </td>
  </tr>
 </table>
