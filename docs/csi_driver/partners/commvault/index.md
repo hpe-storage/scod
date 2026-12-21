@@ -11,10 +11,36 @@ Learn more about HPE and Commvault's partnership here: [https://www.commvault.co
 
 [TOC]
 
-## Pre-requisites
+## Prerequisites
 
 The HPE CSI Driver has been validated on Commvault Complete Backup and Recovery 2022E. 
 Check that the [HPE CSI Driver](https://scod.hpedev.io/csi_driver/index.html#compatibility_and_support) and [Commvault software](https://documentation.commvault.com/v11/software/system_requirements_for_kubernetes.html) versions are compatible with the Kubernetes version being used.
+
+### Intermediate cloning
+
+When Commvault is used with a backend that has HPE Alletra Storage MP B10000 pedigree, it's recommended to have a separate `StorageClass` for backup. This `StorageClass` will be configured to use offline Virtual Copy which doesn't perform a full copy of the source volume. A full standalone copy of the source volume or snapshot is only needed when doing a restore with Commvault.
+
+This example snippet creates a copy of "hpe-standard", removes any default annotation and adds the "useVirtualCopies" parameter. The result is a new `StorageClass` called "my-backup-storageclass".
+
+```text
+kubectl get sc/hpe-standard -okyaml | yq \
+'.metadata.name = "my-backup-storageclass" |
+.metadata.annotations."storageclass.kubernetes.io/is-default-class" = "false" |
+.parameters.useVirtualCopies = "true"' \
+| kubectl create -f-
+```
+
+!!! important
+    Commvault is unable to handle conflicting filesystem types defined in the `StorageClass`. If the source `PVC` was provisioned with XFS as example, the backup `StorageClass` needs to use XFS as well.
+
+Commvault relies on the configured `VolumeSnapshotClass` to determine which `StorageClass` to use when creating the clone. By default, it uses the same `StorageClass` the `PVC` being backed up. In order to use the newly created `StorageClass`, label the `VolumeSnapshotClass` (assuming the name of "hpe-snapshot"):
+
+```text
+kubectl label volumesnapshotclass/hpe-snapshot cv-backup-storageclass=my-backup-storageclass
+```
+
+!!! tip "Additional prerequisite"
+    The `StorageClass` parameter "useVirtualCopies" was introduced in HPE CSI Driver for Kubernetes 3.4.0.
 
 ##### Permissions
 

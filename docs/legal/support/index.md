@@ -28,7 +28,7 @@ Example cases where support may not be possible include:
 
 ### HPE Alletra Storage MP B10000, Alletra 9000 and Primera and 3PAR Container Storage Provider support
 
-Limited to the HPE Alletra Storage MP B10000, Alletra 9000 and Primera and 3PAR Storage Container Storage Provider (CSP) only. Best effort support is available for the CSP for HPE Alletra Storage MP B10000, Alletra 9000, Primera and 3PAR Storage with All-inclusive Single or Multi-System software and an active HPE Pointnext support agreement. Since HPE Pointnext support for the CSP is best effort only, any other support levels like Warranty, Foundation Care, Proactive Care, Proactive Care Advanced and Datacenter Care or other support levels do not apply. Best effort response times are based on local standard business days and working hours. If your location is outside the customary service zone, response time may be longer.
+Technical support for the HPE Container Storage Provider (CSP) is limited to HPE Alletra Storage MP B10000, HPE Alletra 9000, HPE Primera, and HPE 3PAR Storage systems. Support is available to customers with valid software entitlements and active HPE support agreements. CSP-related issues are handled in accordance with applicable HPE support policies and contractual entitlements. Support coverage and response times for the CSP may differ from those of the underlying storage systems and are subject to the applicable support agreement.
 
 | HPE Alletra Storage MP B10000, Alletra 9000, Primera and 3PAR Hardware Contract Type | Phone Number |
 | ----------------------------------------------------------------------------- | ------------ |

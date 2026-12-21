@@ -15,6 +15,7 @@ The CSP only supports dynamic provisioning of `PersistentVolumes` and no data ma
 | Parameter                      | String  | Description |
 | ------------------------------ | ------- | ----------- |
 | accessProtocol                 | Text    | Mandatory, set to "nfs". Defaults to "iscsi" when unspecified. |
+| accessControlList              | Text    | A comma-separated list of numeric IPv4 addresses allowed to access the export. Example: "192.168.1.20,192.168.1.21", defaults to "*". |
 | destroyOnDelete<sup>1</sup>    | Boolean | Indicates the backing volume should be removed when the PVC is deleted. Defaults to "false" which means volumes needs to be pruned manually by a storage administrator. Defaults to "false". |
 | shareSquashingOption           | Text    | Controls the NFS client UID to server UID mapping. Valid options: "no_root_squash", "root_squash", "all_squash". Defaults to "no_root_squash". |
 | shareReadOnly                  | Boolean | Sets the server share read only. Defaults to "false". |

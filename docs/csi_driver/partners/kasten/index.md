@@ -39,6 +39,25 @@ For Kasten to understand that block volumes are supported, the `StorageClass` ne
 kubectl annotate storageclass hpe-standard k10.kasten.io/sc-supports-block-mode-exports=true
 ```
 
+### Intermediate cloning
+
+When Kasten is used with a backend that has HPE Alletra Storage MP B10000 pedigree, it's recommended to have a separate `StorageClass` for backup. This `StorageClass` will be configured to use offline Virtual Copy which doesn't perform a full copy of the source volume. A full standalone copy of the source volume or snapshot is only needed when doing a restore with Kasten.
+
+This example snippet creates a copy of "hpe-standard", removes any default annotation and adds the "useVirtualCopies" parameter. The result is a new `StorageClass` called "my-backup-storageclass".
+
+```text
+kubectl get sc/hpe-standard -okyaml | yq \
+'.metadata.name = "my-backup-storageclass" |
+.metadata.annotations."storageclass.kubernetes.io/is-default-class" = "false" |
+.parameters.useVirtualCopies = "true"' \
+| kubectl create -f-
+```
+
+Once Kasten has been installed and a policy has been created, the policy needs to refer to the `StorageClass` in `.spec.actions.[].exportParameters.exporterStorageClassName`. See the following Veeam KB for more details: [veeam.com/kb4595](https://www.veeam.com/kb4595).
+
+!!! tip "Additional prerequisite"
+    The `StorageClass` parameter "useVirtualCopies" was introduced in HPE CSI Driver for Kubernetes 3.4.0.
+
 ## Installing Kasten
 
 Kasten installs in its own namespace using a Helm chart. It also assumes there's a performant default `StorageClass` on the cluster to serve the various `PersistentVolumeClaims` needed for the controllers.

@@ -20,7 +20,7 @@ Software delivered through the HPE and Red Hat partnership follows a [rigorous c
 | Certified               | 4.22 EUS<sup>2</sup>              | 3.1.0 → 3.3.1    | [All](../../container_storage_provider/index.md) |
 | Certified               | 4.21                              | 3.1.0 → 3.3.1    | [All](../../container_storage_provider/index.md) |
 | Certified               | 4.20 EUS<sup>2</sup>              | 3.0.2 → 3.3.1    | [All](../../container_storage_provider/index.md) |
-| Certified               | 4.19                              | 3.0.1 → 3.1.0    | [All](../../container_storage_provider/index.md) |
+| EOL<sup>1</sup>         | 4.19                              | 3.0.1 → 3.1.0    | [All](../../container_storage_provider/index.md) |
 | Certified               | 4.18 EUS<sup>2</sup>              | 2.5.2 → 3.1.0    | [All](../../container_storage_provider/index.md) |
 | EOL<sup>1</sup>         | 4.17                              | 2.5.2 → 3.1.0    | [All](../../container_storage_provider/index.md) |
 | Certified               | 4.16 EUS<sup>2</sup>              | 2.5.1 → 3.1.0    | [All](../../container_storage_provider/index.md) |

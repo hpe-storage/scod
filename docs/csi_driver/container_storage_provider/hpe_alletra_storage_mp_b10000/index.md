@@ -167,6 +167,7 @@ Example default `StorageClass` ([download](examples/storageclass.yaml)):
 | importVolAsClone | Text | Name of the volume to clone and import. |
 | cloneOf<sup>2</sup> | Text | Name of the `PersistentVolumeClaim` to clone. |
 | virtualCopyOf<sup>2</sup> | Text | Name of the `PersistentVolumeClaim` to snapshot. |
+| useVirtualCopies | Boolean | Cloned VVs (including snapshots) will use a virtual copy instead of online clone. Default: "false". |
 | qosName | Text | Name of the volume set which has QoS rules applied. |
 | iscsiPortalIps | Text | Comma separated list of the array iSCSI port IPs. |
 | fcPortsList | Text   | Comma separated list of available FC ports. Example: "0:5:1,1:4:2,2:4:1,3:4:2" Default: Use all available ports. |
